@@ -14,6 +14,7 @@ Theme Pterodactyl/
 ├── install.sh              ← installe le thème (sauvegarde automatique)
 ├── uninstall.sh            ← remet le panel exactement comme avant
 ├── nocturne-theme.tar.gz   ← tout le dossier compressé, pratique à envoyer sur le serveur
+├── traduction-fr/          ← patch optionnel : toute l'interface en français (voir section 8)
 └── panel/                  ← fichiers du thème, même arborescence que /var/www/pterodactyl
     ├── tailwind.config.js
     ├── resources/scripts/…            (sources React/TypeScript)
@@ -209,7 +210,7 @@ chown -R www-data:www-data /var/www/pterodactyl/*
 
 - **Mise à jour du panel** : une mise à jour de Pterodactyl remplace l'interface. Relance simplement `sudo bash install.sh` après la mise à jour, si la nouvelle version est encore une 1.15.x.
 - **Autres addons** qui modifient l'interface React (Blueprint, addons de fichiers…) : les assets précompilés les écraseraient. Dans ce cas, utilise `install.sh --build`. Des conflits restent possibles si l'addon modifie les mêmes fichiers.
-- **Langue** : les libellés ajoutés par le thème sont en français (ou en anglais via `config.ts`). Les textes d'origine de Pterodactyl, écrits en dur dans le code, restent en anglais.
+- **Langue** : les libellés ajoutés par le thème sont en français (ou en anglais via `config.ts`). Les textes d'origine de Pterodactyl restent en anglais, sauf si tu installes le patch `traduction-fr/` (section 8).
 - **Graphique « nouveaux utilisateurs »** des captures de référence : l'API client ne donne pas cette donnée, réservée à l'admin. Le tableau de bord affiche à la place des statistiques réelles et en direct (serveurs en ligne, hors ligne…), sans aucune requête supplémentaire vers l'API admin.
 - **Marque** : le thème est une création originale aux couleurs de Sata. Le fichier de licence MIT de Pterodactyl (`LICENSE.md` à la racine du panel) n'est pas touché.
 - **Icône d'onglet (favicon)** : c'est encore celle de Pterodactyl, car le logo Sata est horizontal alors qu'une favicon doit être carrée. Pour la changer, remplace les fichiers de `public/favicons/` par une version carrée du logo (par exemple le « @ » seul).
@@ -223,3 +224,14 @@ chown -R www-data:www-data /var/www/pterodactyl/*
 | `bad interpreter` / `$'\r': command not found` | Le fichier a été converti au format Windows : `sed -i 's/\r$//' install.sh uninstall.sh` |
 | L'admin n'est pas thémé | Vérifie la présence de `nocturne-admin.css` dans `resources/views/layouts/admin.blade.php`, puis `php artisan view:clear` |
 | `yarn build:production` manque de mémoire | `export NODE_OPTIONS=--max-old-space-size=2048` puis relance |
+
+## 8. Traduction française (optionnelle)
+
+Pterodactyl n'existe qu'en anglais. Le dossier [`traduction-fr/`](traduction-fr/README.md) traduit **toute l'interface** : espace client, administration, messages d'erreur, validation des formulaires et e-mails. Une fois le thème installé :
+
+```bash
+cd traduction-fr
+sudo bash install.sh
+```
+
+Pour revenir à l'anglais : `sudo bash uninstall.sh` dans ce même dossier, **avant** de désinstaller le thème. Détails, options et projet de traduction : [`traduction-fr/README.md`](traduction-fr/README.md).
