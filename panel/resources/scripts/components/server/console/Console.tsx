@@ -17,6 +17,7 @@ import { SocketEvent, SocketRequest } from '@/components/server/events';
 import classNames from 'classnames';
 import { ChevronDoubleRightIcon } from '@heroicons/react/solid';
 import { t } from '@/nocturne/strings';
+import config from '@/nocturne/config';
 
 import 'xterm/css/xterm.css';
 import styles from './style.module.css';
@@ -55,7 +56,9 @@ const terminalProps: ITerminalOptions = {
 };
 
 export default () => {
-    const TERMINAL_PRELUDE = '\u001b[1m\u001b[33mcontainer@pterodactyl~ \u001b[0m';
+    // Invite affichée devant les messages système : « container@sata~ » (nom de la marque).
+    const promptHost = (config.brand.name || 'pterodactyl').toLowerCase().replace(/[^a-z0-9-]/g, '') || 'pterodactyl';
+    const TERMINAL_PRELUDE = `\u001b[1m\u001b[33mcontainer@${promptHost}~ \u001b[0m`;
     const ref = useRef<HTMLDivElement>(null);
     const terminal = useMemo(() => new Terminal({ ...terminalProps }), []);
     const fitAddon = new FitAddon();

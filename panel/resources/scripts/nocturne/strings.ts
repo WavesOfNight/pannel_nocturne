@@ -105,7 +105,6 @@ const fr = {
     'console.command': 'Tape une commande…',
 
     // Divers
-    'footer.copyright': 'Pterodactyl® Software',
 };
 
 type StringKey = keyof typeof fr;
@@ -202,7 +201,6 @@ const en: Record<StringKey, string> = {
     'console.stat.tx': 'Network (Outbound)',
     'console.command': 'Type a command…',
 
-    'footer.copyright': 'Pterodactyl® Software',
 };
 
 const dictionaries: Record<string, Record<string, string>> = { fr, en };

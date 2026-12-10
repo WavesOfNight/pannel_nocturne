@@ -139,16 +139,34 @@ hr {
     border-bottom: 1px solid var(--nc-border);
 }
 
-.skin-blue .main-header .logo span::before {
-    content: '';
-    display: inline-block;
-    width: 10px;
-    height: 10px;
-    margin-right: 10px;
-    border-radius: 3px;
-    background: linear-gradient(135deg, #7d87f8, #5d6af0 55%, #f0708f);
-    box-shadow: 0 0 12px rgba(125, 135, 248, 0.8);
-    vertical-align: middle;
+/* Logo de la marque (public/nocturne/logo.png) à la place du nom écrit en texte. */
+.skin-blue .main-header .logo {
+    background-image: url('/nocturne/logo.png');
+    background-repeat: no-repeat;
+    background-position: center;
+    background-size: contain;
+    background-origin: content-box;
+    padding: 7px 16px;
+    transition: opacity 0.15s ease;
+}
+
+.skin-blue .main-header .logo:hover {
+    opacity: 0.9;
+}
+
+/* Le nom reste présent pour les lecteurs d'écran, mais n'est plus affiché. */
+.skin-blue .main-header .logo > span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Barre latérale réduite (mode « mini ») : logo plus compact. */
+.sidebar-mini.sidebar-collapse .main-header .logo {
+    padding: 10px 4px;
 }
 
 .skin-blue .main-header .navbar {

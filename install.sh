@@ -13,8 +13,12 @@ set -euo pipefail
 PANEL_DIR="/var/www/pterodactyl"
 BUILD=0
 ASSUME_YES=0
-THEME_VERSION="1.0.0"
+THEME_VERSION="1.1.0"
 TARGET_PANEL="1.15"
+
+# Marque affichée dans le pied de page de l'administration (lien cliquable).
+BRAND_NAME="Sata"
+BRAND_URL="https://sata-system.com"
 
 c_blue='\033[1;34m'; c_green='\033[1;32m'; c_yellow='\033[1;33m'; c_red='\033[1;31m'; c_off='\033[0m'
 info() { printf "${c_blue}==>${c_off} %s\n" "$*"; }
@@ -73,6 +77,7 @@ esac
 STAMP="$(date +%Y%m%d-%H%M%S)"
 mkdir -p "$BACKUP_DIR"
 BACKUP_PATHS=(resources/scripts resources/views/layouts/admin.blade.php tailwind.config.js public/assets public/themes/pterodactyl/css)
+[ -d "$PANEL_DIR/public/nocturne" ] && BACKUP_PATHS+=(public/nocturne)
 info "Sauvegarde des fichiers actuels…"
 tar -czf "$BACKUP_DIR/backup-$STAMP.tar.gz" -C "$PANEL_DIR" "${BACKUP_PATHS[@]}"
 ok "Sauvegarde : $BACKUP_DIR/backup-$STAMP.tar.gz"
@@ -102,6 +107,19 @@ else
     warn "Ajoute manuellement dans le <head> : $ADMIN_LINE"
 fi
 
+# Pied de page de l'administration : « Copyright © 2026 Sata » au lieu de Pterodactyl Software.
+if grep -q 'href="https://pterodactyl.io/">Pterodactyl Software</a>' "$BLADE"; then
+    BRAND_URL_SED="${BRAND_URL//&/\\&}"
+    BRAND_NAME_SED="${BRAND_NAME//&/\\&}"
+    sed -i \
+        -e 's|Copyright &copy; 2015 - {{|Copyright \&copy; {{|' \
+        -e "s|<a href=\"https://pterodactyl.io/\">Pterodactyl Software</a>|<a href=\"${BRAND_URL_SED}\" target=\"_blank\" rel=\"noopener\">${BRAND_NAME_SED}</a>|" \
+        "$BLADE"
+    ok "Pied de page de l'admin : ${BRAND_NAME} (${BRAND_URL})."
+elif grep -q "${BRAND_URL}" "$BLADE"; then
+    ok "Pied de page de l'admin déjà personnalisé."
+fi
+
 # --- Compilation (optionnelle) ----------------------------------------------
 if [ "$BUILD" -eq 1 ]; then
     info "Compilation des assets (peut prendre quelques minutes)…"
@@ -119,7 +137,7 @@ fi
 
 # --- Permissions & caches ----------------------------------------------------
 OWNER="$(stat -c '%U:%G' "$PANEL_DIR/public/index.php" 2>/dev/null || echo 'www-data:www-data')"
-chown -R "$OWNER" "$PANEL_DIR/resources/scripts" "$PANEL_DIR/public/assets" \
+chown -R "$OWNER" "$PANEL_DIR/resources/scripts" "$PANEL_DIR/public/assets" "$PANEL_DIR/public/nocturne" \
     "$PANEL_DIR/public/themes/pterodactyl/css" "$PANEL_DIR/tailwind.config.js" "$BLADE" 2>/dev/null || true
 ok "Propriétaire des fichiers : $OWNER"
 

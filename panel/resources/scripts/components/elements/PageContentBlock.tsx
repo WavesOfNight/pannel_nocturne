@@ -3,8 +3,7 @@ import ContentContainer from '@/components/elements/ContentContainer';
 import { CSSTransition } from 'react-transition-group';
 import tw from 'twin.macro';
 import FlashMessageRender from '@/components/FlashMessageRender';
-import config from '@/nocturne/config';
-import { t } from '@/nocturne/strings';
+import Copyright from '@/components/nocturne/Copyright';
 
 export interface PageContentBlockProps {
     title?: string;
@@ -27,20 +26,7 @@ const PageContentBlock: React.FC<PageContentBlockProps> = ({ title, showFlashKey
                     {children}
                 </ContentContainer>
                 <ContentContainer css={tw`mt-10 mb-6`}>
-                    <div className={'border-t border-white/[0.05] pt-5 text-center text-xs text-neutral-500'}>
-                        <p className={'text-neutral-500'}>
-                            &copy; 2015 - {new Date().getFullYear()}&nbsp;
-                            <a
-                                rel={'noopener nofollow noreferrer'}
-                                href={'https://pterodactyl.io'}
-                                target={'_blank'}
-                                className={'text-neutral-400 no-underline hover:text-primary-300'}
-                            >
-                                {t('footer.copyright')}
-                            </a>
-                        </p>
-                        {config.footer.text && <p className={'mt-1 text-neutral-500'}>{config.footer.text}</p>}
-                    </div>
+                    <Copyright className={'border-t border-white/[0.05] pt-5'} />
                 </ContentContainer>
             </>
         </CSSTransition>

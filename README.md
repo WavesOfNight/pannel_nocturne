@@ -3,6 +3,12 @@
 Thème sombre et moderne pour **l'espace client** (React) **et l'administration** (AdminLTE) de Pterodactyl.
 Testé sur **Pterodactyl Panel 1.15.3**. Il ne touche à aucune route, aucun appel API et rien côté Wings : seules l'interface et la mise en page changent.
 
+**Aux couleurs de Sata** :
+- le logo Sata remplace le logo Pterodactyl partout (barre latérale, barre mobile, page de connexion, en-tête de l'admin) ;
+- le pied de page affiche « © 2026 Sata » et mène à [sata-system.com](https://sata-system.com), côté client comme côté admin ;
+- un lien « sata-system.com » apparaît dans la barre du haut ;
+- l'invite de la console devient `container@sata~`.
+
 ```
 Theme Pterodactyl/
 ├── install.sh              ← installe le thème (sauvegarde automatique)
@@ -12,6 +18,7 @@ Theme Pterodactyl/
     ├── tailwind.config.js
     ├── resources/scripts/…            (sources React/TypeScript)
     ├── public/themes/pterodactyl/css/nocturne-admin.css   (thème admin)
+    ├── public/nocturne/logo.png       (logo Sata, utilisé par le client ET l'admin)
     └── public/assets/…                (assets DÉJÀ COMPILÉS → aucune compilation nécessaire)
 ```
 
@@ -60,7 +67,9 @@ Pour restaurer une sauvegarde précise : `sudo bash uninstall.sh --backup=/var/w
 ## 3. Personnalisation
 
 ### Sans recompiler
-- **Nom affiché à côté du logo** : il reprend le nom du panel (*Admin → Settings → Company Name*).
+- **Logo** : remplace `public/nocturne/logo.png` sur le serveur par ton image, de préférence un PNG transparent et clair, sans marges vides. Il change à la fois dans l'espace client et dans l'admin, puis Ctrl + F5. Pour que ce logo survive à une réinstallation, remplace aussi `panel/public/nocturne/logo.png` dans le dossier du thème.
+- **Titre des onglets et des e-mails** : mets *Admin → Settings → Company Name* sur `Sata`. C'est un réglage du panel, le thème ne le modifie pas.
+- **Pied de page de l'admin** : variables `BRAND_NAME` et `BRAND_URL` en haut de `install.sh`, puis relance l'installation.
 - **Couleurs de l'admin** : variables CSS en haut de `public/themes/pterodactyl/css/nocturne-admin.css` (`--nc-primary`, `--nc-bg`, …). Il suffit d'éditer ce fichier, puis Ctrl + F5.
 
 ### Avec recompilation
@@ -69,11 +78,13 @@ Tout se règle dans **un seul fichier** : `resources/scripts/nocturne/config.ts`
 | Option | Rôle |
 |---|---|
 | `language` | `'fr'` ou `'en'` : langue des libellés ajoutés par le thème |
-| `brand.name` | Force un nom différent de celui du panel |
-| `brand.logoUrl` | Image de logo, ex. `'/assets/nocturne/logo.png'` (fichier placé dans `public/assets/nocturne/`) |
-| `website.url` / `website.label` | Lien vers ton site dans la barre du haut (vide = masqué) |
+| `brand.name` | Nom de la marque : texte alternatif du logo, invite de la console (`Sata`) |
+| `brand.logoUrl` | Adresse du logo (`/nocturne/logo.png`). Vide = monogramme généré à partir du nom |
+| `brand.logoStyle` | `'full'` : logo horizontal affiché seul (cas de Sata). `'icon'` : petit logo carré avec le nom écrit à côté |
+| `website.url` / `website.label` | Lien dans la barre du haut (`https://sata-system.com`). Vide = masqué |
 | `sidebar.showServerShortcuts` | Affiche ou masque « Accès rapide » (raccourcis vers tes serveurs) |
 | `sidebar.serverShortcutsLimit` | Nombre de serveurs listés dans l'accès rapide |
+| `footer.copyright` | `name` (`Sata`), `url` (`https://sata-system.com`) et `since` (année de départ facultative, `0` = année en cours seulement) |
 | `footer.text` | Texte additionnel sous le copyright |
 
 Les couleurs de l'espace client sont dans `tailwind.config.js` (palettes `night`, `indigo`, `coral`).
@@ -132,7 +143,7 @@ Sur un petit VPS (moins de 2 Go de RAM), si la compilation plante : `export NODE
 - Boutons, étiquettes, alertes, callouts, onglets, pagination, modales et confirmations SweetAlert harmonisés.
 
 ### Page de connexion
-- Formulaire centré dans une carte, avec monogramme ou logo et nom du panel.
+- Formulaire centré dans une carte, sous le grand logo Sata.
 - Mise en page adaptée au mobile.
 
 ---
@@ -148,7 +159,9 @@ Sur un petit VPS (moins de 2 Go de RAM), si la compilation plante : `export NODE
 | `components/nocturne/Sidebar.tsx` | Sections et liens de la barre latérale |
 | `components/nocturne/SidebarServers.tsx` | « Accès rapide » à tes serveurs |
 | `components/nocturne/ServerSidebar.tsx` | Menu d'un serveur (groupé, permissions respectées) |
-| `components/nocturne/BrandLogo.tsx` | Logo, monogramme et nom |
+| `components/nocturne/BrandLogo.tsx` | Logo (horizontal ou carré). Si l'image ne charge pas, affiche automatiquement le monogramme |
+| `components/nocturne/Copyright.tsx` | Pied de page « © 2026 Sata », lien vers sata-system.com |
+| `public/nocturne/logo.png` | Logo Sata, blanc et en HD, marges transparentes retirées |
 | `components/nocturne/Breadcrumbs.tsx` | Fil d'Ariane |
 | `components/nocturne/StatusBadge.tsx` | Badges d'état |
 | `components/nocturne/UsageBar.tsx` | Barres de progression CPU / RAM / disque |
@@ -171,7 +184,11 @@ Sur un petit VPS (moins de 2 Go de RAM), si la compilation plante : `export NODE
 | `elements/*` (Button, Input, Select, Switch, Modal, Spinner, ProgressBar, DropdownMenu, TitledGreyBox, GreyRowBox, ContentBox, PageContentBlock, ContentContainer, SubNavigation, ScreenBlock, Label, button/dialog/dropdown/inputs styles) | Composants de base redessinés, sans changement d'API |
 | `components/Avatar.tsx`, `components/MessageBox.tsx` | Couleurs des avatars, alertes teintées |
 
-`install.sh` ajoute aussi une ligne dans `resources/views/layouts/admin.blade.php` pour charger `nocturne-admin.css`. Le fichier d'origine est sauvegardé, et la ligne est retirée à la désinstallation.
+`install.sh` modifie aussi `resources/views/layouts/admin.blade.php` :
+- il ajoute une ligne pour charger `nocturne-admin.css` ;
+- il remplace « Pterodactyl Software » par « Sata » (lien vers sata-system.com) dans le pied de page de l'admin.
+
+Le fichier d'origine est sauvegardé et restauré à la désinstallation.
 
 ### Installation manuelle (sans script)
 ```bash
@@ -181,6 +198,7 @@ find public/assets -maxdepth 1 -type f \( -name '*.js' -o -name '*.map' -o -name
 cp -R /root/nocturne-theme/panel/. /var/www/pterodactyl/
 set +H   # empêche bash d'interpréter les « !! » de la ligne suivante
 sed -i "/css\/pterodactyl\.css/a\            {!! Theme::css('css/nocturne-admin.css?t={cache-version}') !!}" resources/views/layouts/admin.blade.php
+sed -i -e 's|Copyright &copy; 2015 - {{|Copyright \&copy; {{|' -e 's|<a href="https://pterodactyl.io/">Pterodactyl Software</a>|<a href="https://sata-system.com" target="_blank" rel="noopener">Sata</a>|' resources/views/layouts/admin.blade.php
 php artisan view:clear
 chown -R www-data:www-data /var/www/pterodactyl/*
 ```
@@ -193,7 +211,8 @@ chown -R www-data:www-data /var/www/pterodactyl/*
 - **Autres addons** qui modifient l'interface React (Blueprint, addons de fichiers…) : les assets précompilés les écraseraient. Dans ce cas, utilise `install.sh --build`. Des conflits restent possibles si l'addon modifie les mêmes fichiers.
 - **Langue** : les libellés ajoutés par le thème sont en français (ou en anglais via `config.ts`). Les textes d'origine de Pterodactyl, écrits en dur dans le code, restent en anglais.
 - **Graphique « nouveaux utilisateurs »** des captures de référence : l'API client ne donne pas cette donnée, réservée à l'admin. Le tableau de bord affiche à la place des statistiques réelles et en direct (serveurs en ligne, hors ligne…), sans aucune requête supplémentaire vers l'API admin.
-- **Aucun branding tiers** : le thème est une création originale. Le copyright Pterodactyl reste affiché en pied de page.
+- **Marque** : le thème est une création originale aux couleurs de Sata. Le fichier de licence MIT de Pterodactyl (`LICENSE.md` à la racine du panel) n'est pas touché.
+- **Icône d'onglet (favicon)** : c'est encore celle de Pterodactyl, car le logo Sata est horizontal alors qu'une favicon doit être carrée. Pour la changer, remplace les fichiers de `public/favicons/` par une version carrée du logo (par exemple le « @ » seul).
 
 ## 7. Dépannage
 

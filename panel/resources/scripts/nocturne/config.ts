@@ -6,6 +6,9 @@
  *  modification, recompile les assets (voir README) :
  *
  *      yarn build:production
+ *
+ *  Astuce : le logo est un simple fichier (public/nocturne/logo.png). Pour le
+ *  changer, remplace ce fichier par le tien : AUCUNE recompilation nécessaire.
  * ---------------------------------------------------------------------------
  */
 
@@ -16,13 +19,18 @@ export interface ThemeConfig {
     language: ThemeLanguage;
 
     brand: {
-        /** Nom affiché à côté du logo. Laisser vide pour utiliser le nom du panel (Admin > Settings). */
+        /** Nom de la marque (texte alternatif du logo, invite de la console…). Vide = nom du panel (Admin > Settings). */
         name: string;
         /**
-         * URL d'une image de logo (ex. '/assets/nocturne/logo.png' placé dans public/assets/nocturne/).
+         * Adresse du logo. Par défaut : public/nocturne/logo.png, servi à l'adresse /nocturne/logo.png.
          * Laisser vide pour un monogramme généré automatiquement à partir du nom.
          */
         logoUrl: string;
+        /**
+         * 'full' : logo horizontal qui contient déjà le nom → affiché seul, en grand.
+         * 'icon' : petit logo carré → affiché dans une pastille, avec le nom écrit à côté.
+         */
+        logoStyle: 'full' | 'icon';
     };
 
     /** Lien externe affiché dans la barre du haut (ex. ton site vitrine). Laisser url vide pour le masquer. */
@@ -39,6 +47,13 @@ export interface ThemeConfig {
     };
 
     footer: {
+        /** Mention de copyright en pied de page : « © 2026 Sata », cliquable vers url. */
+        copyright: {
+            name: string;
+            url: string;
+            /** Année de départ facultative : 2020 affichera « © 2020 - 2026 ». 0 = année en cours seulement. */
+            since: number;
+        };
         /** Texte additionnel affiché sous le copyright (laisser vide pour rien afficher). */
         text: string;
     };
@@ -48,13 +63,14 @@ const config: ThemeConfig = {
     language: 'fr',
 
     brand: {
-        name: '',
-        logoUrl: '',
+        name: 'Sata',
+        logoUrl: '/nocturne/logo.png',
+        logoStyle: 'full',
     },
 
     website: {
-        url: '',
-        label: 'Notre site',
+        url: 'https://sata-system.com',
+        label: 'sata-system.com',
     },
 
     sidebar: {
@@ -63,6 +79,11 @@ const config: ThemeConfig = {
     },
 
     footer: {
+        copyright: {
+            name: 'Sata',
+            url: 'https://sata-system.com',
+            since: 0,
+        },
         text: '',
     },
 };

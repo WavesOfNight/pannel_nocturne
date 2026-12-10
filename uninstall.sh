@@ -48,14 +48,16 @@ fi
 
 # Sauvegarde de sécurité de l'état actuel (avec thème), au cas où.
 STAMP="$(date +%Y%m%d-%H%M%S)"
-tar -czf "$PANEL_DIR/storage/nocturne-backups/before-uninstall-$STAMP.tar.gz" -C "$PANEL_DIR" \
-    resources/scripts resources/views/layouts/admin.blade.php tailwind.config.js public/assets public/themes/pterodactyl/css
+CURRENT_PATHS=(resources/scripts resources/views/layouts/admin.blade.php tailwind.config.js public/assets public/themes/pterodactyl/css)
+[ -d "$PANEL_DIR/public/nocturne" ] && CURRENT_PATHS+=(public/nocturne)
+tar -czf "$PANEL_DIR/storage/nocturne-backups/before-uninstall-$STAMP.tar.gz" -C "$PANEL_DIR" "${CURRENT_PATHS[@]}"
 ok "État actuel sauvegardé : storage/nocturne-backups/before-uninstall-$STAMP.tar.gz"
 
 rm -rf "$PANEL_DIR/resources/scripts"
 find "$PANEL_DIR/public/assets" -maxdepth 1 -type f \
     \( -name '*.js' -o -name '*.map' -o -name '*.woff' -o -name '*.woff2' -o -name '*.LICENSE.txt' -o -name 'manifest.json' \) -delete
 rm -f "$PANEL_DIR/public/themes/pterodactyl/css/nocturne-admin.css"
+rm -rf "$PANEL_DIR/public/nocturne"
 tar -xzf "$BACKUP" -C "$PANEL_DIR"
 if grep -q 'nocturne-admin\.css' "$BLADE"; then
     sed -i '/nocturne-admin\.css/d' "$BLADE"
