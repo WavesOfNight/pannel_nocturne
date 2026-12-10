@@ -25,7 +25,8 @@ const SpinnerComponent = styled.div<Props>`
     ${tw`w-8 h-8`};
     border-width: 3px;
     border-radius: 50%;
-    animation: ${spin} 1s cubic-bezier(0.55, 0.25, 0.25, 0.7) infinite;
+    /* Rotation régulière et posée (1,2 s par tour), sans à-coups. */
+    animation: ${spin} 1.2s linear infinite;
 
     ${(props) =>
         props.size === 'small'
@@ -43,7 +44,10 @@ const SpinnerComponent = styled.div<Props>`
 
 const Spinner: Spinner = ({ centered, ...props }) =>
     centered ? (
-        <div css={[tw`flex justify-center items-center`, props.size === 'large' ? tw`m-20` : tw`m-6`]}>
+        <div
+            className={'nc-appear-delayed'}
+            css={[tw`flex justify-center items-center`, props.size === 'large' ? tw`m-20` : tw`m-6`]}
+        >
             <SpinnerComponent {...props} />
         </div>
     ) : (

@@ -89,7 +89,25 @@
         }
     }
 
+    /* Pastille de statut : halo lent et discret (une respiration toutes les 3 s). */
     .nc-pulse {
-        animation: nc-pulse 2s infinite;
+        animation: nc-pulse 3s cubic-bezier(0, 0, 0.2, 1) infinite;
+    }
+
+    @keyframes nc-appear {
+        from {
+            opacity: 0;
+        }
+        to {
+            opacity: 1;
+        }
+    }
+
+    /*
+     * Indicateurs de chargement : n'apparaissent qu'après 300 ms. Un chargement rapide
+     * se fait donc sans flash ; un chargement long affiche l'indicateur en douceur.
+     */
+    .nc-appear-delayed {
+        animation: nc-appear 0.2s ease-out 0.3s both;
     }
 }

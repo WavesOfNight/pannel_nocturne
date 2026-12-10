@@ -182,7 +182,7 @@ Sur un petit VPS (moins de 2 Go de RAM), si la compilation plante : `export NODE
 | `server/console/*` | Console, boutons d'alimentation, statistiques, graphiques |
 | `server/WebsocketHandler.tsx` | Bannière de connexion restylée |
 | `server/files/style.module.css`, `server/users/UserRow.tsx` | Lignes du gestionnaire de fichiers, avatars |
-| `elements/*` (Button, Input, Select, Switch, Modal, Spinner, ProgressBar, DropdownMenu, TitledGreyBox, GreyRowBox, ContentBox, PageContentBlock, ContentContainer, SubNavigation, ScreenBlock, Label, button/dialog/dropdown/inputs styles) | Composants de base redessinés, sans changement d'API |
+| `elements/*` (Button, Input, Select, Switch, Modal, Spinner, SpinnerOverlay, ProgressBar, DropdownMenu, TitledGreyBox, GreyRowBox, ContentBox, PageContentBlock, ContentContainer, SubNavigation, ScreenBlock, Label, button/dialog/dropdown/inputs styles) | Composants de base redessinés, sans changement d'API |
 | `components/Avatar.tsx`, `components/MessageBox.tsx` | Couleurs des avatars, alertes teintées |
 
 `install.sh` modifie aussi `resources/views/layouts/admin.blade.php` :
@@ -213,7 +213,7 @@ chown -R www-data:www-data /var/www/pterodactyl/*
 - **Langue** : les libellés ajoutés par le thème sont en français (ou en anglais via `config.ts`). Les textes d'origine de Pterodactyl restent en anglais, sauf si tu installes le patch `traduction-fr/` (section 8).
 - **Graphique « nouveaux utilisateurs »** des captures de référence : l'API client ne donne pas cette donnée, réservée à l'admin. Le tableau de bord affiche à la place des statistiques réelles et en direct (serveurs en ligne, hors ligne…), sans aucune requête supplémentaire vers l'API admin.
 - **Marque** : le thème est une création originale aux couleurs de Sata. Le fichier de licence MIT de Pterodactyl (`LICENSE.md` à la racine du panel) n'est pas touché.
-- **Animations réduites** : si ton système demande de réduire les animations (sous Windows : « Effets d'animation » ou « Afficher les animations dans Windows » désactivé dans les paramètres d'accessibilité), les transitions deviennent instantanées et les effets en boucle (pulsations, squelettes de chargement) s'arrêtent. Les roues de chargement continuent de tourner à vitesse normale.
+- **Animations réduites** : si ton système demande de réduire les animations (sous Windows : « Effets d'animation » ou « Afficher les animations dans Windows » désactivé dans les paramètres d'accessibilité), les transitions deviennent instantanées et les effets en boucle (pulsations, squelettes de chargement) s'arrêtent. Les roues de chargement continuent de tourner, à un rythme posé (1,2 s par tour). Dans tous les cas, les indicateurs de chargement n'apparaissent qu'après 300 ms : un chargement rapide ne fait plus clignoter la page.
 - **Icône d'onglet (favicon)** : c'est encore celle de Pterodactyl, car le logo Sata est horizontal alors qu'une favicon doit être carrée. Pour la changer, remplace les fichiers de `public/favicons/` par une version carrée du logo (par exemple le « @ » seul).
 
 ## 7. Dépannage
@@ -223,6 +223,7 @@ chown -R www-data:www-data /var/www/pterodactyl/*
 | Page blanche après installation | `php artisan view:clear`, puis Ctrl + F5. Vérifie que `public/assets/manifest.json` existe |
 | L'ancien thème s'affiche encore | Cache navigateur ou Cloudflare : Ctrl + F5 ou purge du cache Cloudflare |
 | `bad interpreter` / `$'\r': command not found` | Le fichier a été converti au format Windows : `sed -i 's/\r$//' install.sh uninstall.sh` |
+| Les animations clignotent encore après une mise à jour | Le navigateur garde l'ancien code : Ctrl + F5 ou fenêtre privée (et purge du cache Cloudflare si tu l'utilises). Sur le serveur, `grep -c nc-appear-delayed /var/www/pterodactyl/public/assets/bundle.*.js` doit afficher `1` ; sinon, relance `install.sh` |
 | L'admin n'est pas thémé | Vérifie la présence de `nocturne-admin.css` dans `resources/views/layouts/admin.blade.php`, puis `php artisan view:clear` |
 | `yarn build:production` manque de mémoire | `export NODE_OPTIONS=--max-old-space-size=2048` puis relance |
 
