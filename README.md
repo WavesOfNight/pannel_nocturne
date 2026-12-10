@@ -213,6 +213,7 @@ chown -R www-data:www-data /var/www/pterodactyl/*
 - **Langue** : les libellés ajoutés par le thème sont en français (ou en anglais via `config.ts`). Les textes d'origine de Pterodactyl restent en anglais, sauf si tu installes le patch `traduction-fr/` (section 8).
 - **Graphique « nouveaux utilisateurs »** des captures de référence : l'API client ne donne pas cette donnée, réservée à l'admin. Le tableau de bord affiche à la place des statistiques réelles et en direct (serveurs en ligne, hors ligne…), sans aucune requête supplémentaire vers l'API admin.
 - **Marque** : le thème est une création originale aux couleurs de Sata. Le fichier de licence MIT de Pterodactyl (`LICENSE.md` à la racine du panel) n'est pas touché.
+- **Animations réduites** : si ton système demande de réduire les animations (sous Windows : « Effets d'animation » ou « Afficher les animations dans Windows » désactivé dans les paramètres d'accessibilité), les transitions deviennent instantanées et les effets en boucle (pulsations, squelettes de chargement) s'arrêtent. Les roues de chargement continuent de tourner à vitesse normale.
 - **Icône d'onglet (favicon)** : c'est encore celle de Pterodactyl, car le logo Sata est horizontal alors qu'une favicon doit être carrée. Pour la changer, remplace les fichiers de `public/favicons/` par une version carrée du logo (par exemple le « @ » seul).
 
 ## 7. Dépannage

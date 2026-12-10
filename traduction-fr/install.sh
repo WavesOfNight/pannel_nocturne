@@ -15,7 +15,7 @@ PANEL_DIR="/var/www/pterodactyl"
 ASSUME_YES=0
 SET_LOCALE=1
 BUILD=0
-PATCH_VERSION="1.0.0"
+PATCH_VERSION="1.0.1"
 TARGET_PANEL="1.15"
 
 # Marque du pied de page de l'administration : garde les mêmes valeurs que dans

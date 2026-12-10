@@ -99,11 +99,24 @@ export default createGlobalStyle`
         background: transparent;
     }
 
-    /* Accessibilité : réduit les animations si demandé par le système */
+    /*
+     * Accessibilité : si le système demande moins d'animations (sous Windows, « Afficher les
+     * animations » désactivé), les transitions deviennent instantanées et les effets décoratifs
+     * en boucle (pulsations, squelettes de chargement) s'arrêtent. Les roues de chargement gardent
+     * leur vitesse normale : raccourcir la durée d'une animation infinie la ferait clignoter très
+     * vite au lieu de la calmer.
+     */
     @media (prefers-reduced-motion: reduce) {
-        *, *::before, *::after {
-            animation-duration: 0.01ms !important;
+        *,
+        *::before,
+        *::after {
             transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+
+        [class*='animate-pulse'],
+        .nc-pulse {
+            animation: none !important;
         }
     }
 `;
