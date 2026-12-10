@@ -1,0 +1,59 @@
+.menu {
+  @apply relative inline-block text-left;
+
+  & .button {
+    @apply inline-flex justify-center items-center w-full py-2 text-neutral-100 rounded-lg;
+    @apply transition-all duration-100;
+
+    &:hover, &[aria-expanded="true"] {
+      @apply bg-white/[0.06] text-white;
+    }
+
+    &:focus, &:focus-within, &:active {
+      @apply ring-2 ring-opacity-50 ring-primary-400 text-white;
+    }
+
+    & svg {
+      @apply w-5 h-5 transition-transform duration-75;
+    }
+
+    &[aria-expanded="true"] svg[data-animated="true"] {
+      @apply rotate-180;
+    }
+  }
+
+  & .items_container {
+    @apply absolute right-0 mt-2 origin-top-right rounded-xl z-10 p-1 border border-white/[0.08] bg-neutral-900;
+    box-shadow: 0 20px 50px -12px rgba(0, 0, 0, 0.8);
+  }
+}
+
+.menu_item {
+  @apply flex items-center rounded-lg w-full px-3 py-2 text-sm text-neutral-200;
+
+  & svg {
+    @apply w-4 h-4 mr-3 text-neutral-400;
+  }
+
+  &:hover, &:focus {
+    @apply bg-primary-500/20 text-white;
+
+    & svg {
+      @apply text-primary-300;
+    }
+  }
+
+  &.danger {
+    &:hover, &:focus {
+      @apply bg-red-500/15 text-red-200;
+
+      & svg {
+        @apply text-red-300;
+      }
+    }
+  }
+
+  &.disabled {
+    @apply cursor-not-allowed hover:bg-transparent opacity-30 focus:bg-transparent;
+  }
+}

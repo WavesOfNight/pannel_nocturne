@@ -1,0 +1,95 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+ * Nocturne — classes utilitaires partagées par les composants du thème.
+ */
+@layer components {
+    /* Carte de base : fond dégradé bleu nuit, bordure subtile */
+    .nc-card {
+        @apply relative rounded-xl border border-white/[0.04] shadow-card;
+        background-image: linear-gradient(135deg, rgba(30, 35, 80, 0.72) 0%, rgba(22, 25, 60, 0.72) 100%);
+        background-color: #171a3d;
+    }
+
+    .nc-card-hover {
+        @apply transition-all duration-200;
+
+        &:hover {
+            @apply border-primary-500/30 -translate-y-px;
+            box-shadow: 0 14px 34px -14px rgba(93, 106, 240, 0.45);
+        }
+    }
+
+    /* Titre de section en petites capitales */
+    .nc-eyebrow {
+        @apply text-[0.68rem] font-semibold uppercase tracking-[0.12em] text-neutral-400;
+    }
+
+    /* Pastille de statut */
+    .nc-badge {
+        @apply inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-medium leading-none ring-1 ring-inset;
+    }
+
+    .nc-dot {
+        @apply inline-block h-2 w-2 flex-shrink-0 rounded-full;
+    }
+
+    /* Liens de la barre latérale */
+    .nc-side-link {
+        @apply relative flex items-center gap-3 rounded-lg px-3 py-2 text-sm text-neutral-300 no-underline transition-all duration-150;
+
+        & svg {
+            @apply w-4 flex-shrink-0 text-neutral-400 transition-colors duration-150;
+        }
+
+        &:hover {
+            @apply bg-white/[0.04] text-neutral-50;
+
+            & svg {
+                @apply text-primary-300;
+            }
+        }
+
+        &.active {
+            @apply bg-primary-500/[0.14] text-white;
+
+            & svg {
+                @apply text-primary-300;
+            }
+
+            &::before {
+                @apply absolute -left-3 top-1/2 h-5 w-1 -translate-y-1/2 rounded-r-full bg-primary-400;
+                content: '';
+                box-shadow: 0 0 12px rgba(125, 135, 248, 0.8);
+            }
+        }
+    }
+
+    /* Boutons ronds de la barre du haut */
+    .nc-icon-btn {
+        @apply inline-flex h-10 items-center justify-center gap-2 rounded-lg px-3 text-sm text-neutral-300 no-underline transition-colors duration-150;
+
+        &:hover,
+        &.active {
+            @apply bg-white/[0.05] text-white;
+        }
+    }
+
+    @keyframes nc-pulse {
+        0% {
+            box-shadow: 0 0 0 0 currentColor;
+        }
+        70% {
+            box-shadow: 0 0 0 6px transparent;
+        }
+        100% {
+            box-shadow: 0 0 0 0 transparent;
+        }
+    }
+
+    .nc-pulse {
+        animation: nc-pulse 2s infinite;
+    }
+}
