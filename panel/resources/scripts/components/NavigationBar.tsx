@@ -6,6 +6,7 @@ import {
     faBars,
     faExternalLinkAlt,
     faServer,
+    faShoppingCart,
     faSignOutAlt,
     faTools,
 } from '@fortawesome/free-solid-svg-icons';
@@ -19,6 +20,7 @@ import Avatar from '@/components/Avatar';
 import BrandLogo from '@/components/nocturne/BrandLogo';
 import config from '@/nocturne/config';
 import { t } from '@/nocturne/strings';
+import useBoutique from '@/nocturne/useBoutique';
 
 interface Props {
     /** Ouvre le tiroir de navigation mobile (fourni par AppLayout). */
@@ -32,6 +34,7 @@ export default ({ onMenuClick }: Props) => {
     const rootAdmin = useStoreState((state: ApplicationStore) => state.user.data!.rootAdmin);
     const username = useStoreState((state: ApplicationStore) => state.user.data!.username);
     const [isLoggingOut, setIsLoggingOut] = useState(false);
+    const boutique = useBoutique();
 
     const onTriggerLogout = () => {
         setIsLoggingOut(true);
@@ -87,6 +90,12 @@ export default ({ onMenuClick }: Props) => {
                             <FontAwesomeIcon icon={faServer} />
                             <span className={'hidden xl:inline'}>{t('nav.dashboard')}</span>
                         </NavLink>
+                        {boutique?.boutique && (
+                            <a href={'/boutique'} className={'nc-icon-btn hidden md:inline-flex'}>
+                                <FontAwesomeIcon icon={faShoppingCart} />
+                                <span className={'hidden xl:inline'}>{t('nav.shop')}</span>
+                            </a>
+                        )}
                         {rootAdmin && (
                             <a href={'/admin'} rel={'noreferrer'} className={'nc-icon-btn'}>
                                 <FontAwesomeIcon icon={faTools} />

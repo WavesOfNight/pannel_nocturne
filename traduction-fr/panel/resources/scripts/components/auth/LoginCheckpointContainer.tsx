@@ -16,7 +16,11 @@ interface Values {
     recoveryCode: '';
 }
 
-type OwnProps = RouteComponentProps<Record<string, string | undefined>, StaticContext, { token?: string }>;
+type OwnProps = RouteComponentProps<
+    Record<string, string | undefined>,
+    StaticContext,
+    { token?: string; suite?: string | null }
+>;
 
 type Props = OwnProps & {
     clearAndAddHttpError: ActionCreator<FlashStore['clearAndAddHttpError']['payload']>;
@@ -77,8 +81,9 @@ const EnhancedForm = withFormik<Props, Values>({
         loginCheckpoint(location.state?.token || '', code, recoveryCode)
             .then((response) => {
                 if (response.complete) {
+                    // Retour vers la page de la boutique d'où vient le client (déjà vérifiée par la page de connexion).
                     // @ts-expect-error this is valid
-                    window.location = response.intended || '/';
+                    window.location = location.state?.suite || response.intended || '/';
                     return;
                 }
 

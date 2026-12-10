@@ -13,7 +13,7 @@ set -euo pipefail
 PANEL_DIR="/var/www/pterodactyl"
 BUILD=0
 ASSUME_YES=0
-THEME_VERSION="1.1.2"
+THEME_VERSION="1.2.0"
 TARGET_PANEL="1.15"
 
 # Marque affichée dans le pied de page de l'administration (lien cliquable).

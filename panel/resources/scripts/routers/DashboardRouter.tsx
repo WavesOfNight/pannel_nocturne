@@ -7,7 +7,9 @@ import {
     faFingerprint,
     faHistory,
     faPuzzlePiece,
+    faReceipt,
     faServer,
+    faShoppingCart,
     faTools,
     faUserShield,
 } from '@fortawesome/free-solid-svg-icons';
@@ -22,6 +24,7 @@ import { SidebarLink, SidebarSection } from '@/components/nocturne/Sidebar';
 import SidebarServers from '@/components/nocturne/SidebarServers';
 import { Crumb } from '@/components/nocturne/Breadcrumbs';
 import { t } from '@/nocturne/strings';
+import useBoutique from '@/nocturne/useBoutique';
 
 const accountIcons: Record<string, IconDefinition> = {
     '/': faUserShield,
@@ -35,6 +38,7 @@ const accountPath = (path: string) => `/account/${path}`.replace('//', '/');
 export default () => {
     const location = useLocation();
     const rootAdmin = useStoreState((state) => state.user.data!.rootAdmin);
+    const boutique = useBoutique();
 
     const breadcrumbs: Crumb[] = [];
     if (location.pathname.startsWith('/account')) {
@@ -57,6 +61,16 @@ export default () => {
                 <SidebarLink to={'/'} exact icon={faServer}>
                     {t('nav.dashboard')}
                 </SidebarLink>
+                {boutique?.boutique && (
+                    <SidebarLink href={'/boutique'} icon={faShoppingCart}>
+                        {t('nav.shop')}
+                    </SidebarLink>
+                )}
+                {boutique && (
+                    <SidebarLink href={'/boutique/abonnements'} icon={faReceipt}>
+                        {t('nav.subscriptions')}
+                    </SidebarLink>
+                )}
                 {rootAdmin && (
                     <SidebarLink href={'/admin'} icon={faTools}>
                         {t('nav.admin')}

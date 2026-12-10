@@ -10,15 +10,20 @@ import tw from 'twin.macro';
 import Button from '@/components/elements/Button';
 import Reaptcha from 'reaptcha';
 import useFlash from '@/plugins/useFlash';
+import useBoutique, { suiteBoutique } from '@/nocturne/useBoutique';
+import { t } from '@/nocturne/strings';
 
 interface Values {
     username: string;
     password: string;
 }
 
-const LoginContainer = ({ history }: RouteComponentProps) => {
+const LoginContainer = ({ history, location }: RouteComponentProps) => {
     const ref = useRef<Reaptcha>(null);
     const [token, setToken] = useState('');
+    const boutique = useBoutique();
+    // Page de la boutique où revenir après la connexion (ex. : l'offre en cours de commande).
+    const suite = suiteBoutique(location.search);
 
     const { clearFlashes, clearAndAddHttpError } = useFlash();
     const { enabled: recaptchaEnabled, siteKey } = useStoreState((state) => state.settings.data!.recaptcha);
@@ -47,11 +52,11 @@ const LoginContainer = ({ history }: RouteComponentProps) => {
             .then((response) => {
                 if (response.complete) {
                     // @ts-expect-error this is valid
-                    window.location = response.intended || '/';
+                    window.location = suite || response.intended || '/';
                     return;
                 }
 
-                history.replace('/auth/login/checkpoint', { token: response.confirmationToken });
+                history.replace('/auth/login/checkpoint', { token: response.confirmationToken, suite });
             })
             .catch((error) => {
                 console.error(error);
@@ -119,6 +124,17 @@ const LoginContainer = ({ history }: RouteComponentProps) => {
                             Mot de passe oublié ?
                         </Link>
                     </div>
+                    {boutique?.inscription && (
+                        <div css={tw`mt-4 text-center text-sm text-neutral-400`}>
+                            {t('auth.noAccount')}{' '}
+                            <a
+                                href={'/inscription' + (suite ? '?suite=' + encodeURIComponent(suite) : '')}
+                                css={tw`font-medium text-primary-300 no-underline hover:text-primary-200`}
+                            >
+                                {t('auth.register')}
+                            </a>
+                        </div>
+                    )}
                 </LoginFormContainer>
             )}
         </Formik>

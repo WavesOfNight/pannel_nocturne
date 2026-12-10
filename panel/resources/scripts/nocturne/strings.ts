@@ -15,6 +15,10 @@ const fr = {
     'nav.close': 'Fermer',
     'nav.home': 'Accueil',
     'nav.viewInAdmin': "Voir dans l'admin",
+    'nav.shop': 'Boutique',
+    'nav.subscriptions': 'Mes abonnements',
+    'auth.noAccount': 'Pas encore de compte ?',
+    'auth.register': 'Créer un compte',
 
     // Sections de la barre latérale
     'section.navigation': 'Navigation',
@@ -119,6 +123,10 @@ const en: Record<StringKey, string> = {
     'nav.close': 'Close',
     'nav.home': 'Home',
     'nav.viewInAdmin': 'View in admin',
+    'nav.shop': 'Shop',
+    'nav.subscriptions': 'My subscriptions',
+    'auth.noAccount': 'No account yet?',
+    'auth.register': 'Create an account',
 
     'section.navigation': 'Navigation',
     'section.account': 'Account',

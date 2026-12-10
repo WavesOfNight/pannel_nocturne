@@ -16,6 +16,7 @@ Theme Pterodactyl/
 ├── nocturne-theme.tar.gz   ← tout le dossier compressé, pratique à envoyer sur le serveur
 ├── traduction-fr/          ← patch optionnel : toute l'interface en français (voir section 8)
 ├── eggs/                   ← importe tous les eggs de pterodactyl/game-eggs (voir section 9)
+├── boutique/               ← module optionnel : page d'accueil, inscription, abonnements Stripe/PayPal, favicon (voir section 10)
 └── panel/                  ← fichiers du thème, même arborescence que /var/www/pterodactyl
     ├── tailwind.config.js
     ├── resources/scripts/…            (sources React/TypeScript)
@@ -168,6 +169,7 @@ Sur un petit VPS (moins de 2 Go de RAM), si la compilation plante : `export NODE
 | `components/nocturne/StatusBadge.tsx` | Badges d'état |
 | `components/nocturne/UsageBar.tsx` | Barres de progression CPU / RAM / disque |
 | `components/nocturne/serverStatus.ts` | Calcul de l'état affiché d'un serveur |
+| `resources/scripts/nocturne/useBoutique.ts` | Détecte le module Boutique pour afficher ses liens (masqués s'il n'est pas installé) |
 | `public/themes/pterodactyl/css/nocturne-admin.css` | Thème de l'administration |
 
 ### Fichiers modifiés (`resources/scripts/…`)
@@ -175,9 +177,9 @@ Sur un petit VPS (moins de 2 Go de RAM), si la compilation plante : `export NODE
 |---|---|
 | `tailwind.config.js` | Nouvelles palettes (gris → night, bleu → indigo, accent corail), ombres |
 | `assets/css/GlobalStylesheet.ts`, `assets/tailwind.css` | Fond, sélection, barres de défilement, classes `nc-*` |
-| `routers/DashboardRouter.tsx`, `routers/ServerRouter.tsx` | Utilisent `AppLayout` (même logique de routes, permissions et websocket) |
-| `routers/AuthenticationRouter.tsx`, `auth/*Container.tsx` | Page de connexion redessinée |
-| `components/NavigationBar.tsx` | Barre du haut : recherche, compte, admin, déconnexion |
+| `routers/DashboardRouter.tsx`, `routers/ServerRouter.tsx` | Utilisent `AppLayout` (même logique de routes, permissions et websocket). Liens « Boutique » et « Mes abonnements » si la boutique est installée |
+| `routers/AuthenticationRouter.tsx`, `auth/*Container.tsx` | Page de connexion redessinée. Lien « Créer un compte » et retour vers la commande en cours si la boutique est installée |
+| `components/NavigationBar.tsx` | Barre du haut : recherche, boutique, compte, admin, déconnexion |
 | `dashboard/DashboardContainer.tsx`, `dashboard/ServerRow.tsx` | Tableau de bord : compteurs, filtres, cartes serveurs avec jauges |
 | `dashboard/search/SearchContainer.tsx` | Champ de recherche, raccourci Ctrl + / |
 | `server/console/*` | Console, boutons d'alimentation, statistiques, graphiques |
@@ -258,3 +260,19 @@ Le script télécharge la dernière version du dépôt et **affiche d'abord ce q
 Options : `--dir=/chemin` si le panel n'est pas dans `/var/www/pterodactyl`, `--yes` pour ne rien demander, `--source=/dossier` pour utiliser une copie de game-eggs déjà téléchargée (serveur sans accès à internet). Le suivi de ce qui a été importé est dans `storage/nocturne-backups/eggs-importes.json`.
 
 Une fois les eggs importés, chaque serveur se crée comme d'habitude (Administration → Serveurs → Créer). Certains jeux demandent une image Docker ou des ports particuliers : la page GitHub de chaque egg l'indique.
+
+## 10. Boutique : page d'accueil, inscription et abonnements (optionnelle)
+
+Le dossier [`boutique/`](boutique/README.md) transforme le panel en site d'hébergement complet, dans le style du thème et en français :
+
+- **page d'accueil** pour les visiteurs (présentation, jeux, offres, questions fréquentes) ;
+- **inscription** libre, avec le reCAPTCHA du panel s'il est activé ;
+- **boutique** et **abonnements** payés par carte (**Stripe**) ou par **PayPal**. Le serveur se crée tout seul après le paiement, il est suspendu en cas d'impayé et peut être supprimé ensuite ;
+- **e-mails** envoyés par le SMTP du panel ;
+- **section « Boutique » dans l'administration** : offres, abonnements, clés API Stripe et PayPal, textes de l'accueil, et **changement de favicon**.
+
+```bash
+sudo bash boutique/install.sh
+```
+
+Ensuite : Administration → Boutique → Réglages pour coller les clés Stripe et PayPal, puis Offres pour créer les formules. Le thème 1.2.0 ajoute les liens « Boutique », « Mes abonnements » et « Créer un compte » dans le panel. Configuration des fournisseurs, vie d'un abonnement, désinstallation et dépannage : [`boutique/README.md`](boutique/README.md).
