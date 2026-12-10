@@ -15,6 +15,7 @@ Theme Pterodactyl/
 ├── uninstall.sh            ← remet le panel exactement comme avant
 ├── nocturne-theme.tar.gz   ← tout le dossier compressé, pratique à envoyer sur le serveur
 ├── traduction-fr/          ← patch optionnel : toute l'interface en français (voir section 8)
+├── eggs/                   ← importe tous les eggs de pterodactyl/game-eggs (voir section 9)
 └── panel/                  ← fichiers du thème, même arborescence que /var/www/pterodactyl
     ├── tailwind.config.js
     ├── resources/scripts/…            (sources React/TypeScript)
@@ -237,3 +238,23 @@ sudo bash install.sh
 ```
 
 Pour revenir à l'anglais : `sudo bash uninstall.sh` dans ce même dossier, **avant** de désinstaller le thème. Détails, options et projet de traduction : [`traduction-fr/README.md`](traduction-fr/README.md).
+
+## 9. Importer tous les eggs de la communauté
+
+Le dépôt [pterodactyl/game-eggs](https://github.com/pterodactyl/game-eggs) propose environ 250 eggs (Minecraft, ARK, Valheim, Palworld, GTA, Counter-Strike…). Une seule commande les importe tous, depuis le dossier du thème sur le serveur :
+
+```bash
+sudo bash eggs/importer-eggs.sh
+```
+
+Le script télécharge la dernière version du dépôt et **affiche d'abord ce qu'il va faire**, sans rien modifier. Il n'importe qu'après ta confirmation.
+
+- **Une catégorie (nest) par jeu**, par exemple « Valheim », « Palworld » ou « Grand Theft Auto (GTA) ». Les versions d'un même jeu sont regroupées comme dans le dépôt : « ARK » réunit Survival Evolved et Survival Ascended, « Left 4 Dead » réunit les deux épisodes.
+- **Minecraft et Rust** rejoignent les catégories d'origine du panel. Les eggs livrés avec Pterodactyl (Paper, Rust…) ne sont jamais modifiés.
+- **Aucun doublon** : relancer la commande n'importe que les nouveautés du dépôt. `--mise-a-jour` met aussi à jour les eggs déjà importés ; les serveurs existants continuent de fonctionner.
+- **Annulable** : `sudo bash eggs/importer-eggs.sh --annuler` retire ce que le script a importé. Les eggs utilisés par un serveur, et les catégories qui contiennent d'autres eggs, sont conservés.
+- **Règles trop longues** : 4 eggs (Arma Reforger, SourceCoop, V Rising et V Rising BepInEx) limitent une variable à une très longue liste de valeurs. Le panel ne peut stocker que 191 caractères de règles : à l'import manuel, cette liste serait coupée en plein milieu, et des valeurs valides seraient refusées. Le script retire donc la liste des valeurs autorisées : la variable accepte n'importe quel texte.
+
+Options : `--dir=/chemin` si le panel n'est pas dans `/var/www/pterodactyl`, `--yes` pour ne rien demander, `--source=/dossier` pour utiliser une copie de game-eggs déjà téléchargée (serveur sans accès à internet). Le suivi de ce qui a été importé est dans `storage/nocturne-backups/eggs-importes.json`.
+
+Une fois les eggs importés, chaque serveur se crée comme d'habitude (Administration → Serveurs → Créer). Certains jeux demandent une image Docker ou des ports particuliers : la page GitHub de chaque egg l'indique.
